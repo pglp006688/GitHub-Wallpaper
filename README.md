@@ -44,7 +44,7 @@
 
 - 上传后看不到壁纸：
   - 先确认扩展是否已启用（chrome://extensions/）。
-  - 确认在 popup 中 ``使用自定义背景`` 已勾选并且 ``启用背景`` 打开。
+  - 确认在 popup 中 ``使用自定义背景`` 已勾选。
   - 在 GitHub 页面按 F12 打开开发者工具，搜索元素 `#gh-wallpaper-root`（宿主元素）或 `#gh-wallpaper-scrim`（遮罩）。如果存在但不可见，尝试把 `#gh-wallpaper-root` 的 CSS `z-index` 暂时改为更大值（例如 99999）以测试能否显示。
   - 在 Console 中查看 storage 值：
 
