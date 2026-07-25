@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Wallpaper",
+  "version": "1.0.0",
+  "description": "为 GitHub 仓库/个人主页/仓库创建页面添加自定义壁纸（仅支持图片）并支持透明度/开关。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://github.com/*"],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "GitHub Wallpaper"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/content-github.js"],
+      "css": ["src/styles/github.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/styles/*"],
+      "matches": ["https://github.com/*"]
+    }
+  ]
+}

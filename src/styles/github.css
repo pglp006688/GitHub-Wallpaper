@@ -1,0 +1,55 @@
+/* src/styles/github.css */
+
+/* 背景宿主，放在页面后面但可见 */
+.gh-wallpaper-host {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0; /* 背后层 */
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  transition: opacity .25s ease;
+}
+
+/* video 用于视频背景 */
+.gh-wallpaper-host .gh-wallpaper-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* 当启用壁纸时，让常见的 GitHub 主容器背景透明以透出壁纸 */
+html.gh-wallpaper-active,
+html.gh-wallpaper-active body {
+  background: transparent !important;
+}
+
+/* 常见 GitHub 内容容器 */
+html.gh-wallpaper-active .application-main,
+html.gh-wallpaper-active #repo-content-pjax-container,
+html.gh-wallpaper-active .container-lg,
+html.gh-wallpaper-active .Layout-main,
+html.gh-wallpaper-active .js-repo-nav,
+html.gh-wallpaper-active .pagehead {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* 侧栏也可透明（按需） */
+html.gh-wallpaper-active .Layout-sidebar,
+html.gh-wallpaper-active .sidebar {
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* 如果需要把页面内容层移到前面，确保其 z-index 高于宿主 */
+html.gh-wallpaper-active #js-repo-pjax-container,
+html.gh-wallpaper-active .application-main,
+html.gh-wallpaper-active .Layout-main {
+  position: relative;
+  z-index: 1;
+}
